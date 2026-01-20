@@ -127,3 +127,15 @@ echo "Run: EDITOR=nano visudo"
 echo "Uncomment: %wheel ALL=(ALL:ALL) ALL"
 
 echo "=== Installation complete ==="
+echo "=== Installing paru (AUR helper) ==="
+pacman -S --noconfirm base-devel
+
+su - onofreychuk -c "
+  cd ~
+  git clone https://aur.archlinux.org/paru.git
+  cd paru
+  makepkg -si --noconfirm
+"
+
+echo "=== Installing moc from AUR ==="
+su - onofreychuk -c "paru -S --noconfirm moc"
